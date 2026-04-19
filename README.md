@@ -1,10 +1,10 @@
 <!-- TODO: add project logo once branding is finalized -->
 <p align="center">
-  <img src="assets/logo.svg" alt="go-circuit-breaker" width="200">
+  <img src="assets/logo.svg" alt="ice" width="200">
 </p>
 
 <p align="center">
-  <em>A generic circuit breaker for Go.</em>
+  <em>Composable reliability primitives for Go.</em>
 </p>
 
 <p align="center">
@@ -16,22 +16,32 @@
 
 ---
 
-## What is go-circuit-breaker?
+## What is ice?
 
-`go-circuit-breaker` is a circuit breaker library for Go, designed and maintained by Loa. It exists so the behavior, API, and feature set remain under our control rather than inherited from a third-party dependency.
+`ice` is a set of composable reliability primitives for Go — retries, circuit breakers, bulkheads, fallbacks, and timeouts — that wrap risky operations. Designed and maintained by Loa so the behavior, API, and feature set stay under our control rather than inherited from a third-party dependency.
+
+The name is a nod to ICE (Intrusion Countermeasures Electronics) from William Gibson's Sprawl trilogy: the defensive software wrapping valuable systems.
 
 ## Features
 
-_Under active design. Features will be documented here as they land._
+_Under active design. Components will be documented as they land._
+
+Planned primitives, composable in any order:
+
+- **Retry** — re-run transient failures with configurable backoff
+- **Breaker** — trip open under sustained failure, reject fast
+- **Bulkhead** — cap concurrency, reject fast when saturated
+- **Fallback** — substitute a safe response or alternate path
+- **Timeout** — bound latency per call
 
 ## Quick Start
 
 ```bash
-go get github.com/loaapp/go-circuit-breaker
+go get github.com/loaapp/ice
 ```
 
 ```go
-import circuitbreaker "github.com/loaapp/go-circuit-breaker"
+import "github.com/loaapp/ice"
 ```
 
 ## Development

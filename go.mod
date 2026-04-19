@@ -1,3 +1,3 @@
-module github.com/loaapp/go-circuit-breaker
+module github.com/loaapp/ice
 
 go 1.26.2
